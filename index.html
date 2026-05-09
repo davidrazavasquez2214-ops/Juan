@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Bot - Señales Deriv</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🤖 TRADING BOT</h1>
+        <p>Señales de Trading en Tiempo Real</p>
+    </div>
+
+    <!-- SIGNAL BOX -->
+    <div id="signalBox" class="signal-box neutral">⏳ NEUTRAL</div>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat-item">
+            <span class="stat-label">Ticks</span>
+            <span class="stat-value" id="tickCount">0</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-label">Compras</span>
+            <span class="stat-value buy" id="buyCount">0</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-label">Ventas</span>
+            <span class="stat-value sell" id="sellCount">0</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-label">Balance</span>
+            <span class="stat-value" id="balance">--- USD</span>
+        </div>
+    </div>
+
+    <!-- CONNECTION -->
+    <div class="connection-section">
+        <div class="input-group">
+            <label>Token Deriv:</label>
+            <input type="password" id="token" placeholder="Pega tu token aquí">
+            <button class="btn-secondary" onclick="saveToken()">💾 Guardar</button>
+        </div>
+
+        <div class="input-group">
+            <label>Símbolo:</label>
+            <select id="symbol">
+                <option value="1">Volatility 10 Index</option>
+                <option value="1000">EUR/USD</option>
+                <option value="frxaudusd">AUD/USD</option>
+                <option value="frxusdjpy">USD/JPY</option>
+                <option value="EURUSD">EUR/USD (2)</option>
+            </select>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-primary" onclick="connectDeriv()">🔌 Conectar</button>
+            <button class="btn-danger" onclick="disconnectDeriv()">❌ Desconectar</button>
+            <button class="btn-secondary" onclick="openDeriv()">🌐 Abrir Deriv</button>
+        </div>
+    </div>
+
+    <!-- STATUS -->
+    <div class="status-box">
+        <p id="status">Estado: Desconectado</p>
+        <p id="accountId">Cuenta: ---</p>
+    </div>
+
+    <!-- CHART -->
+    <div class="chart-section">
+        <h3>📊 Gráfico de Precios</h3>
+        <canvas id="chart" width="400" height="200"></canvas>
+    </div>
+
+    <!-- INDICATORS -->
+    <div class="indicators-section">
+        <h3>📈 Indicadores</h3>
+        <div class="indicators-grid">
+            <div class="indicator">
+                <span class="indicator-label">EMA(5)</span>
+                <span class="indicator-value" id="ema5">---</span>
+            </div>
+            <div class="indicator">
+                <span class="indicator-label">EMA(10)</span>
+                <span class="indicator-value" id="ema10">---</span>
+            </div>
+            <div class="indicator">
+                <span class="indicator-label">RSI(14)</span>
+                <span class="indicator-value" id="rsi">---</span>
+            </div>
+            <div class="indicator">
+                <span class="indicator-label">MACD</span>
+                <span class="indicator-value" id="macd">---</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="history-section">
+        <h3>📜 Historial</h3>
+        <div id="history" class="history"></div>
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
